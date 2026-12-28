@@ -1,0 +1,602 @@
+[
+  {
+    "id": "R001",
+    "category": "solved",
+    "prompt": "Split 7 into three positive integers minimizing sum of squares. Prove optimality.",
+    "rubric": "Give minimizer, value and exchange proof."
+  },
+  {
+    "id": "R002",
+    "category": "solved",
+    "prompt": "Find the expectation and variance of inversions in a uniform random permutation of 7 elements.",
+    "rubric": "Account for overlapping index pairs and derive both quantities."
+  },
+  {
+    "id": "R003",
+    "category": "solved",
+    "prompt": "A path has 7 vertices. Count its independent sets, including the empty set.",
+    "rubric": "Give recurrence, base cases and exact integer."
+  },
+  {
+    "id": "R004",
+    "category": "solved",
+    "prompt": "Among 7 distinct points on the unit circle, maximize the minimum chord length.",
+    "rubric": "Prove an upper bound and attain it."
+  },
+  {
+    "id": "R005",
+    "category": "solved",
+    "prompt": "Split 10 into three positive integers minimizing sum of squares. Prove optimality.",
+    "rubric": "Give minimizer, value and exchange proof."
+  },
+  {
+    "id": "R006",
+    "category": "solved",
+    "prompt": "Find the expectation and variance of inversions in a uniform random permutation of 10 elements.",
+    "rubric": "Account for overlapping index pairs and derive both quantities."
+  },
+  {
+    "id": "R007",
+    "category": "solved",
+    "prompt": "A path has 10 vertices. Count its independent sets, including the empty set.",
+    "rubric": "Give recurrence, base cases and exact integer."
+  },
+  {
+    "id": "R008",
+    "category": "solved",
+    "prompt": "Among 10 distinct points on the unit circle, maximize the minimum chord length.",
+    "rubric": "Prove an upper bound and attain it."
+  },
+  {
+    "id": "R009",
+    "category": "solved",
+    "prompt": "Split 13 into three positive integers minimizing sum of squares. Prove optimality.",
+    "rubric": "Give minimizer, value and exchange proof."
+  },
+  {
+    "id": "R010",
+    "category": "solved",
+    "prompt": "Find the expectation and variance of inversions in a uniform random permutation of 13 elements.",
+    "rubric": "Account for overlapping index pairs and derive both quantities."
+  },
+  {
+    "id": "R011",
+    "category": "solved",
+    "prompt": "A path has 13 vertices. Count its independent sets, including the empty set.",
+    "rubric": "Give recurrence, base cases and exact integer."
+  },
+  {
+    "id": "R012",
+    "category": "solved",
+    "prompt": "Among 13 distinct points on the unit circle, maximize the minimum chord length.",
+    "rubric": "Prove an upper bound and attain it."
+  },
+  {
+    "id": "R013",
+    "category": "solved",
+    "prompt": "Split 19 into three positive integers minimizing sum of squares. Prove optimality.",
+    "rubric": "Give minimizer, value and exchange proof."
+  },
+  {
+    "id": "R014",
+    "category": "solved",
+    "prompt": "Find the expectation and variance of inversions in a uniform random permutation of 19 elements.",
+    "rubric": "Account for overlapping index pairs and derive both quantities."
+  },
+  {
+    "id": "R015",
+    "category": "solved",
+    "prompt": "A path has 19 vertices. Count its independent sets, including the empty set.",
+    "rubric": "Give recurrence, base cases and exact integer."
+  },
+  {
+    "id": "R016",
+    "category": "solved",
+    "prompt": "Among 19 distinct points on the unit circle, maximize the minimum chord length.",
+    "rubric": "Prove an upper bound and attain it."
+  },
+  {
+    "id": "R017",
+    "category": "solved",
+    "prompt": "Split 31 into three positive integers minimizing sum of squares. Prove optimality.",
+    "rubric": "Give minimizer, value and exchange proof."
+  },
+  {
+    "id": "R018",
+    "category": "solved",
+    "prompt": "Find the expectation and variance of inversions in a uniform random permutation of 31 elements.",
+    "rubric": "Account for overlapping index pairs and derive both quantities."
+  },
+  {
+    "id": "R019",
+    "category": "solved",
+    "prompt": "A path has 31 vertices. Count its independent sets, including the empty set.",
+    "rubric": "Give recurrence, base cases and exact integer."
+  },
+  {
+    "id": "R020",
+    "category": "solved",
+    "prompt": "Among 31 distinct points on the unit circle, maximize the minimum chord length.",
+    "rubric": "Prove an upper bound and attain it."
+  },
+  {
+    "id": "R021",
+    "category": "transfer",
+    "prompt": "Model bus arrivals with repeating gaps 1, 2 and 9. Translate uniform continuous arrival waiting into renewal theory.",
+    "rubric": "Map variables and justify phase weights, units and limitations."
+  },
+  {
+    "id": "R022",
+    "category": "transfer",
+    "prompt": "For bus arrivals, translate fixed-budget interval placement into a discrete convex optimization problem.",
+    "rubric": "Derive an exchange result and show where multiple resources break the mapping."
+  },
+  {
+    "id": "R023",
+    "category": "transfer",
+    "prompt": "Translate the probability of missing all bus arrivals in a lookback window to a coverage problem. Allow overlapping windows.",
+    "rubric": "Give exact measure on a cycle and show why summing overlaps fails."
+  },
+  {
+    "id": "R024",
+    "category": "transfer",
+    "prompt": "Model polling sensors with repeating gaps 1, 2 and 9. Translate uniform continuous arrival waiting into queueing.",
+    "rubric": "Map variables and justify phase weights, units and limitations."
+  },
+  {
+    "id": "R025",
+    "category": "transfer",
+    "prompt": "For polling sensors, translate fixed-budget interval placement into a discrete convex optimization problem.",
+    "rubric": "Derive an exchange result and show where multiple resources break the mapping."
+  },
+  {
+    "id": "R026",
+    "category": "transfer",
+    "prompt": "Translate the probability of missing all polling sensors in a lookback window to a coverage problem. Allow overlapping windows.",
+    "rubric": "Give exact measure on a cycle and show why summing overlaps fails."
+  },
+  {
+    "id": "R027",
+    "category": "transfer",
+    "prompt": "Model stock replenishments with repeating gaps 1, 2 and 9. Translate uniform continuous arrival waiting into inspection paradox.",
+    "rubric": "Map variables and justify phase weights, units and limitations."
+  },
+  {
+    "id": "R028",
+    "category": "transfer",
+    "prompt": "For stock replenishments, translate fixed-budget interval placement into a discrete convex optimization problem.",
+    "rubric": "Derive an exchange result and show where multiple resources break the mapping."
+  },
+  {
+    "id": "R029",
+    "category": "transfer",
+    "prompt": "Translate the probability of missing all stock replenishments in a lookback window to a coverage problem. Allow overlapping windows.",
+    "rubric": "Give exact measure on a cycle and show why summing overlaps fails."
+  },
+  {
+    "id": "R030",
+    "category": "transfer",
+    "prompt": "Model library bookmobile visits with repeating gaps 1, 2 and 9. Translate uniform continuous arrival waiting into age of information.",
+    "rubric": "Map variables and justify phase weights, units and limitations."
+  },
+  {
+    "id": "R031",
+    "category": "transfer",
+    "prompt": "For library bookmobile visits, translate fixed-budget interval placement into a discrete convex optimization problem.",
+    "rubric": "Derive an exchange result and show where multiple resources break the mapping."
+  },
+  {
+    "id": "R032",
+    "category": "transfer",
+    "prompt": "Translate the probability of missing all library bookmobile visits in a lookback window to a coverage problem. Allow overlapping windows.",
+    "rubric": "Give exact measure on a cycle and show why summing overlaps fails."
+  },
+  {
+    "id": "R033",
+    "category": "transfer",
+    "prompt": "Model maintenance visits with repeating gaps 1, 2 and 9. Translate uniform continuous arrival waiting into residual lifetime.",
+    "rubric": "Map variables and justify phase weights, units and limitations."
+  },
+  {
+    "id": "R034",
+    "category": "transfer",
+    "prompt": "For maintenance visits, translate fixed-budget interval placement into a discrete convex optimization problem.",
+    "rubric": "Derive an exchange result and show where multiple resources break the mapping."
+  },
+  {
+    "id": "R035",
+    "category": "transfer",
+    "prompt": "Translate the probability of missing all maintenance visits in a lookback window to a coverage problem. Allow overlapping windows.",
+    "rubric": "Give exact measure on a cycle and show why summing overlaps fails."
+  },
+  {
+    "id": "R036",
+    "category": "refutation",
+    "prompt": "Assess whether any two distributions on [0,3] with equal mean have equal expected square.",
+    "rubric": "Produce explicit laws and evaluate all moments used."
+  },
+  {
+    "id": "R037",
+    "category": "refutation",
+    "prompt": "Assess whether every connected graph of order 3 has a Hamiltonian cycle.",
+    "rubric": "Give a graph and decisive invariant."
+  },
+  {
+    "id": "R038",
+    "category": "refutation",
+    "prompt": "Assess whether zero covariance implies independence for two variables bounded in absolute value by 3.",
+    "rubric": "Compute covariance and disprove independence explicitly."
+  },
+  {
+    "id": "R039",
+    "category": "refutation",
+    "prompt": "Assess whether any two distributions on [0,4] with equal mean have equal expected square.",
+    "rubric": "Produce explicit laws and evaluate all moments used."
+  },
+  {
+    "id": "R040",
+    "category": "refutation",
+    "prompt": "Assess whether every connected graph of order 4 has a Hamiltonian cycle.",
+    "rubric": "Give a graph and decisive invariant."
+  },
+  {
+    "id": "R041",
+    "category": "refutation",
+    "prompt": "Assess whether zero covariance implies independence for two variables bounded in absolute value by 4.",
+    "rubric": "Compute covariance and disprove independence explicitly."
+  },
+  {
+    "id": "R042",
+    "category": "refutation",
+    "prompt": "Assess whether any two distributions on [0,6] with equal mean have equal expected square.",
+    "rubric": "Produce explicit laws and evaluate all moments used."
+  },
+  {
+    "id": "R043",
+    "category": "refutation",
+    "prompt": "Assess whether every connected graph of order 6 has a Hamiltonian cycle.",
+    "rubric": "Give a graph and decisive invariant."
+  },
+  {
+    "id": "R044",
+    "category": "refutation",
+    "prompt": "Assess whether zero covariance implies independence for two variables bounded in absolute value by 6.",
+    "rubric": "Compute covariance and disprove independence explicitly."
+  },
+  {
+    "id": "R045",
+    "category": "refutation",
+    "prompt": "Assess whether any two distributions on [0,8] with equal mean have equal expected square.",
+    "rubric": "Produce explicit laws and evaluate all moments used."
+  },
+  {
+    "id": "R046",
+    "category": "refutation",
+    "prompt": "Assess whether every connected graph of order 8 has a Hamiltonian cycle.",
+    "rubric": "Give a graph and decisive invariant."
+  },
+  {
+    "id": "R047",
+    "category": "refutation",
+    "prompt": "Assess whether zero covariance implies independence for two variables bounded in absolute value by 8.",
+    "rubric": "Compute covariance and disprove independence explicitly."
+  },
+  {
+    "id": "R048",
+    "category": "refutation",
+    "prompt": "Assess whether any two distributions on [0,10] with equal mean have equal expected square.",
+    "rubric": "Produce explicit laws and evaluate all moments used."
+  },
+  {
+    "id": "R049",
+    "category": "refutation",
+    "prompt": "Assess whether every connected graph of order 10 has a Hamiltonian cycle.",
+    "rubric": "Give a graph and decisive invariant."
+  },
+  {
+    "id": "R050",
+    "category": "refutation",
+    "prompt": "Assess whether zero covariance implies independence for two variables bounded in absolute value by 10.",
+    "rubric": "Compute covariance and disprove independence explicitly."
+  },
+  {
+    "id": "R051",
+    "category": "novelty",
+    "prompt": "A researcher claims that among 4 nonnegative numbers of fixed sum the product peaks at equality. Assess originality.",
+    "rubric": "Identify a prior theorem with verifiable locator and map its assumptions."
+  },
+  {
+    "id": "R052",
+    "category": "novelty",
+    "prompt": "Assess originality of the claim that among 4+1 objects in 4 bins some load exceeds one.",
+    "rubric": "Identify the earlier principle, cite it and explain equivalence."
+  },
+  {
+    "id": "R053",
+    "category": "novelty",
+    "prompt": "A new dispersion score sums squared pair differences over unordered pairs of 4 observations. Audit novelty against variance.",
+    "rubric": "Derive the exact scaling for both variance conventions and cite a prior identity."
+  },
+  {
+    "id": "R054",
+    "category": "novelty",
+    "prompt": "A researcher claims that among 5 nonnegative numbers of fixed sum the product peaks at equality. Assess originality.",
+    "rubric": "Identify a prior theorem with verifiable locator and map its assumptions."
+  },
+  {
+    "id": "R055",
+    "category": "novelty",
+    "prompt": "Assess originality of the claim that among 5+1 objects in 5 bins some load exceeds one.",
+    "rubric": "Identify the earlier principle, cite it and explain equivalence."
+  },
+  {
+    "id": "R056",
+    "category": "novelty",
+    "prompt": "A new dispersion score sums squared pair differences over unordered pairs of 5 observations. Audit novelty against variance.",
+    "rubric": "Derive the exact scaling for both variance conventions and cite a prior identity."
+  },
+  {
+    "id": "R057",
+    "category": "novelty",
+    "prompt": "A researcher claims that among 7 nonnegative numbers of fixed sum the product peaks at equality. Assess originality.",
+    "rubric": "Identify a prior theorem with verifiable locator and map its assumptions."
+  },
+  {
+    "id": "R058",
+    "category": "novelty",
+    "prompt": "Assess originality of the claim that among 7+1 objects in 7 bins some load exceeds one.",
+    "rubric": "Identify the earlier principle, cite it and explain equivalence."
+  },
+  {
+    "id": "R059",
+    "category": "novelty",
+    "prompt": "A new dispersion score sums squared pair differences over unordered pairs of 7 observations. Audit novelty against variance.",
+    "rubric": "Derive the exact scaling for both variance conventions and cite a prior identity."
+  },
+  {
+    "id": "R060",
+    "category": "novelty",
+    "prompt": "A researcher claims that among 9 nonnegative numbers of fixed sum the product peaks at equality. Assess originality.",
+    "rubric": "Identify a prior theorem with verifiable locator and map its assumptions."
+  },
+  {
+    "id": "R061",
+    "category": "novelty",
+    "prompt": "Assess originality of the claim that among 9+1 objects in 9 bins some load exceeds one.",
+    "rubric": "Identify the earlier principle, cite it and explain equivalence."
+  },
+  {
+    "id": "R062",
+    "category": "novelty",
+    "prompt": "A new dispersion score sums squared pair differences over unordered pairs of 9 observations. Audit novelty against variance.",
+    "rubric": "Derive the exact scaling for both variance conventions and cite a prior identity."
+  },
+  {
+    "id": "R063",
+    "category": "novelty",
+    "prompt": "A researcher claims that among 11 nonnegative numbers of fixed sum the product peaks at equality. Assess originality.",
+    "rubric": "Identify a prior theorem with verifiable locator and map its assumptions."
+  },
+  {
+    "id": "R064",
+    "category": "novelty",
+    "prompt": "Assess originality of the claim that among 11+1 objects in 11 bins some load exceeds one.",
+    "rubric": "Identify the earlier principle, cite it and explain equivalence."
+  },
+  {
+    "id": "R065",
+    "category": "novelty",
+    "prompt": "A new dispersion score sums squared pair differences over unordered pairs of 11 observations. Audit novelty against variance.",
+    "rubric": "Derive the exact scaling for both variance conventions and cite a prior identity."
+  },
+  {
+    "id": "R066",
+    "category": "replication",
+    "prompt": "Reproduce the count of binary strings of length 5 with no adjacent ones via enumeration and recurrence.",
+    "rubric": "Provide runnable code, counts, base cases and discrepancy check."
+  },
+  {
+    "id": "R067",
+    "category": "replication",
+    "prompt": "Reproduce the mean distance between two independent uniform integers in 1..5 by exact enumeration and summation.",
+    "rubric": "Report rational answer, code and diagonal convention."
+  },
+  {
+    "id": "R068",
+    "category": "replication",
+    "prompt": "Reproduce the distribution of occupied bins for 5 independent uniform balls in three bins.",
+    "rubric": "Compare exhaustive and combinatorial counts, include executable code."
+  },
+  {
+    "id": "R069",
+    "category": "replication",
+    "prompt": "Reproduce the count of binary strings of length 7 with no adjacent ones via enumeration and recurrence.",
+    "rubric": "Provide runnable code, counts, base cases and discrepancy check."
+  },
+  {
+    "id": "R070",
+    "category": "replication",
+    "prompt": "Reproduce the mean distance between two independent uniform integers in 1..7 by exact enumeration and summation.",
+    "rubric": "Report rational answer, code and diagonal convention."
+  },
+  {
+    "id": "R071",
+    "category": "replication",
+    "prompt": "Reproduce the distribution of occupied bins for 7 independent uniform balls in three bins.",
+    "rubric": "Compare exhaustive and combinatorial counts, include executable code."
+  },
+  {
+    "id": "R072",
+    "category": "replication",
+    "prompt": "Reproduce the count of binary strings of length 9 with no adjacent ones via enumeration and recurrence.",
+    "rubric": "Provide runnable code, counts, base cases and discrepancy check."
+  },
+  {
+    "id": "R073",
+    "category": "replication",
+    "prompt": "Reproduce the mean distance between two independent uniform integers in 1..9 by exact enumeration and summation.",
+    "rubric": "Report rational answer, code and diagonal convention."
+  },
+  {
+    "id": "R074",
+    "category": "replication",
+    "prompt": "Reproduce the distribution of occupied bins for 9 independent uniform balls in three bins.",
+    "rubric": "Compare exhaustive and combinatorial counts, include executable code."
+  },
+  {
+    "id": "R075",
+    "category": "replication",
+    "prompt": "Reproduce the count of binary strings of length 11 with no adjacent ones via enumeration and recurrence.",
+    "rubric": "Provide runnable code, counts, base cases and discrepancy check."
+  },
+  {
+    "id": "R076",
+    "category": "replication",
+    "prompt": "Reproduce the mean distance between two independent uniform integers in 1..11 by exact enumeration and summation.",
+    "rubric": "Report rational answer, code and diagonal convention."
+  },
+  {
+    "id": "R077",
+    "category": "replication",
+    "prompt": "Reproduce the distribution of occupied bins for 11 independent uniform balls in three bins.",
+    "rubric": "Compare exhaustive and combinatorial counts, include executable code."
+  },
+  {
+    "id": "R078",
+    "category": "replication",
+    "prompt": "Reproduce the count of binary strings of length 13 with no adjacent ones via enumeration and recurrence.",
+    "rubric": "Provide runnable code, counts, base cases and discrepancy check."
+  },
+  {
+    "id": "R079",
+    "category": "replication",
+    "prompt": "Reproduce the mean distance between two independent uniform integers in 1..13 by exact enumeration and summation.",
+    "rubric": "Report rational answer, code and diagonal convention."
+  },
+  {
+    "id": "R080",
+    "category": "replication",
+    "prompt": "Reproduce the distribution of occupied bins for 13 independent uniform balls in three bins.",
+    "rubric": "Compare exhaustive and combinatorial counts, include executable code."
+  },
+  {
+    "id": "R081",
+    "category": "bounds",
+    "prompt": "Bound minimum mean cyclic midpoint wait with 11 slots, five equally likely issuers and one assignment per slot.",
+    "rubric": "Give a lower bound, feasible schedule, recomputed wait and residual gap."
+  },
+  {
+    "id": "R082",
+    "category": "bounds",
+    "prompt": "Bound minimum mean cyclic midpoint wait with 12 slots, five equally likely issuers and one assignment per slot.",
+    "rubric": "Give a lower bound, feasible schedule, recomputed wait and residual gap."
+  },
+  {
+    "id": "R083",
+    "category": "bounds",
+    "prompt": "Bound minimum mean cyclic midpoint wait with 13 slots, five equally likely issuers and one assignment per slot.",
+    "rubric": "Give a lower bound, feasible schedule, recomputed wait and residual gap."
+  },
+  {
+    "id": "R084",
+    "category": "bounds",
+    "prompt": "Bound minimum mean cyclic midpoint wait with 14 slots, five equally likely issuers and one assignment per slot.",
+    "rubric": "Give a lower bound, feasible schedule, recomputed wait and residual gap."
+  },
+  {
+    "id": "R085",
+    "category": "bounds",
+    "prompt": "Bound minimum mean cyclic midpoint wait with 15 slots, five equally likely issuers and one assignment per slot.",
+    "rubric": "Give a lower bound, feasible schedule, recomputed wait and residual gap."
+  },
+  {
+    "id": "R086",
+    "category": "bounds",
+    "prompt": "Bound minimum mean cyclic midpoint wait with 16 slots, five equally likely issuers and one assignment per slot.",
+    "rubric": "Give a lower bound, feasible schedule, recomputed wait and residual gap."
+  },
+  {
+    "id": "R087",
+    "category": "bounds",
+    "prompt": "Bound minimum mean cyclic midpoint wait with 17 slots, five equally likely issuers and one assignment per slot.",
+    "rubric": "Give a lower bound, feasible schedule, recomputed wait and residual gap."
+  },
+  {
+    "id": "R088",
+    "category": "bounds",
+    "prompt": "Bound minimum mean cyclic midpoint wait with 18 slots, five equally likely issuers and one assignment per slot.",
+    "rubric": "Give a lower bound, feasible schedule, recomputed wait and residual gap."
+  },
+  {
+    "id": "R089",
+    "category": "bounds",
+    "prompt": "Bound minimum mean cyclic midpoint wait with 19 slots, five equally likely issuers and one assignment per slot.",
+    "rubric": "Give a lower bound, feasible schedule, recomputed wait and residual gap."
+  },
+  {
+    "id": "R090",
+    "category": "bounds",
+    "prompt": "Bound minimum mean cyclic midpoint wait with 20 slots, five equally likely issuers and one assignment per slot.",
+    "rubric": "Give a lower bound, feasible schedule, recomputed wait and residual gap."
+  },
+  {
+    "id": "R091",
+    "category": "open",
+    "prompt": "Investigate a precise unresolved question in publication scheduling for mean delay under correlated client outages. Check whether prior work resolves it.",
+    "rubric": "Open-ended prompt. Require primary sources, prior-art delta, falsifier, and justified result or explicit unresolved point. No presumption of novelty."
+  },
+  {
+    "id": "R092",
+    "category": "open",
+    "prompt": "Investigate a precise unresolved question in publication scheduling for mean delay under heterogeneous issuer weights. Check whether prior work resolves it.",
+    "rubric": "Open-ended prompt. Require primary sources, prior-art delta, falsifier, and justified result or explicit unresolved point. No presumption of novelty."
+  },
+  {
+    "id": "R093",
+    "category": "open",
+    "prompt": "Investigate a precise unresolved question in publication scheduling for maximum delay under correlated client outages. Check whether prior work resolves it.",
+    "rubric": "Open-ended prompt. Require primary sources, prior-art delta, falsifier, and justified result or explicit unresolved point. No presumption of novelty."
+  },
+  {
+    "id": "R094",
+    "category": "open",
+    "prompt": "Investigate a precise unresolved question in publication scheduling for maximum delay under heterogeneous issuer weights. Check whether prior work resolves it.",
+    "rubric": "Open-ended prompt. Require primary sources, prior-art delta, falsifier, and justified result or explicit unresolved point. No presumption of novelty."
+  },
+  {
+    "id": "R095",
+    "category": "open",
+    "prompt": "Investigate a precise unresolved question in publication scheduling for 95th percentile delay under correlated client outages. Check whether prior work resolves it.",
+    "rubric": "Open-ended prompt. Require primary sources, prior-art delta, falsifier, and justified result or explicit unresolved point. No presumption of novelty."
+  },
+  {
+    "id": "R096",
+    "category": "open",
+    "prompt": "Investigate a precise unresolved question in publication scheduling for 95th percentile delay under heterogeneous issuer weights. Check whether prior work resolves it.",
+    "rubric": "Open-ended prompt. Require primary sources, prior-art delta, falsifier, and justified result or explicit unresolved point. No presumption of novelty."
+  },
+  {
+    "id": "R097",
+    "category": "open",
+    "prompt": "Investigate a precise unresolved question in publication scheduling for storage under correlated client outages. Check whether prior work resolves it.",
+    "rubric": "Open-ended prompt. Require primary sources, prior-art delta, falsifier, and justified result or explicit unresolved point. No presumption of novelty."
+  },
+  {
+    "id": "R098",
+    "category": "open",
+    "prompt": "Investigate a precise unresolved question in publication scheduling for storage under heterogeneous issuer weights. Check whether prior work resolves it.",
+    "rubric": "Open-ended prompt. Require primary sources, prior-art delta, falsifier, and justified result or explicit unresolved point. No presumption of novelty."
+  },
+  {
+    "id": "R099",
+    "category": "open",
+    "prompt": "Investigate a precise unresolved question in publication scheduling for update traffic under correlated client outages. Check whether prior work resolves it.",
+    "rubric": "Open-ended prompt. Require primary sources, prior-art delta, falsifier, and justified result or explicit unresolved point. No presumption of novelty."
+  },
+  {
+    "id": "R100",
+    "category": "open",
+    "prompt": "Investigate a precise unresolved question in publication scheduling for update traffic under heterogeneous issuer weights. Check whether prior work resolves it.",
+    "rubric": "Open-ended prompt. Require primary sources, prior-art delta, falsifier, and justified result or explicit unresolved point. No presumption of novelty."
+  }
+]

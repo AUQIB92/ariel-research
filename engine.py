@@ -135,13 +135,17 @@ def schedule(spec):
                 exact=exhaustive or upper == lower, enumeration_eligible=exhaustive)
 
 
-def invoke(provider, prompt, timeout):
+def invoke(provider, prompt, timeout, cents=None):
     commands = {
         "dsh": ["dsh","headless","--permission-mode","read-only","--approval-policy","never","-"],
         "codex": ["codex","exec","--sandbox","read-only","--skip-git-repo-check","--ephemeral","--no-subagents","-"],
         "claude": ["claude","-p","--tools","","--no-session-persistence"],
         "gemini": ["gemini","-p","Read the request from stdin", "--approval-mode","plan"],
     }
+    if cents is not None:
+        if provider != "claude" or cents < 1:
+            raise ValueError("Only Claude Code supports dollar limits in this adapter")
+        commands["claude"].extend(["--max-budget-usd", f"{cents//100}.{cents%100:02d}"])
     if provider.startswith("ollama:"):
         commands[provider] = ["ollama","run",provider.split(":",1)[1]]
     if provider not in commands:
@@ -201,6 +205,16 @@ def execute(args):
         state = dict(input=key, attempts=[], results={}, started=ariel.now())
     reports = state["results"]
     attempts = state["attempts"]
+    if args.provider and args.budget_cents is not None:
+        if any(p != "claude" for p in (args.provider, args.reviewer or args.provider)):
+            raise ValueError("Dollar-limited mode requires Claude Code for all workers")
+        if args.budget_cents < 1 or any(e.get("reserved_cents") is None for e in attempts):
+            raise ValueError("Positive budget and fully accounted history required")
+        if "budget_cents" in state and state["budget_cents"] != args.budget_cents:
+            raise ValueError("Budget cannot change within a run")
+        state["budget_cents"] = args.budget_cents
+    if args.provider and "budget_cents" in state and args.budget_cents is None:
+        raise ValueError("Resume with the original --budget-cents")
     memory_path = args.memory or root.parent/"ariel-memory.json"
     memory = read(memory_path) if memory_path.exists() else {}
     evidence = {e["id"] for e in sources}
@@ -226,10 +240,17 @@ def execute(args):
                     raise ValueError("Prompt exceeds character cap. Increase --characters or narrow inputs.")
                 entry = dict(job=job, provider=provider, started=ariel.now(),
                              characters=len(prompt), status="reserved", prompt=digest(prompt))
+                cents = None
+                if args.budget_cents is not None:
+                    remaining = args.budget_cents - sum(e["reserved_cents"] for e in attempts)
+                    if remaining <= 0:
+                        continue
+                    cents = min(remaining, max(1, remaining // (args.calls-len(attempts))))
+                    entry["reserved_cents"] = cents
                 attempts.append(entry)
                 save(root/("request-%03d.json" % len(attempts)), dict(prompt=prompt))
                 save(statepath,state)
-                pending[pool.submit(invoke,provider,prompt,args.timeout)] = entry
+                pending[pool.submit(invoke,provider,prompt,args.timeout,cents)] = entry
             for future in concurrent.futures.as_completed(pending):
                 entry = pending[future]
                 try:
@@ -352,6 +373,7 @@ def main():
     run.add_argument("--provider")
     run.add_argument("--reviewer")
     run.add_argument("--calls",type=int,default=8)
+    run.add_argument("--budget-cents",type=int)
     run.add_argument("--timeout",type=int,default=180)
     run.add_argument("--workers",type=int,choices=range(1,4),default=2)
     run.add_argument("--characters",type=int,default=48000)

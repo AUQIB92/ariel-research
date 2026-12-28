@@ -2,6 +2,18 @@
 
 A portable research skill for Claude Code and Codex. Start with an open question, preserve independent findings and follow the strongest lead through review.
 
+## Reproduce the local study
+
+From this directory run the following on macOS or Linux with Python 3.10+ and Lean 4.37.1 installed through elan.
+
+```sh
+python3 campaign.py ../publication-run
+```
+
+Use a fresh output directory. The command generates a schedule, checks Schedule.lean, compares 100 finite instances and writes report.json plus reproduction.zip with a SHA-256 manifest. Failed proof execution returns a nonzero exit. The Lean statements prove the lower bound assuming five gap lists each total 13 with combined length 13, and compute the witness gaps and energy. The correspondence to elapsed time is explained in the runbook.
+
+The first 100 (slots, issuers) pairs in lexicographic order with 7–17 slots and 2 to slots−1 issuers yielded 73 improvements over repeating round-robin and 27 ties. Average per-instance relative reduction was 2.4833%. Every returned witness matched a separately calculated dynamic programming relaxation. This narrow comparison favors the more computationally expensive solver. It does not establish an advantage over other research agents.
+
 ## Campaign engine
 
 [Run the local solver or a provider campaign](RUNBOOK.md#engine-workflow). Use Python 3.10+ on macOS or Linux. The recorder works independently. The engine adds a bounded worker pool, separate discovery and review, resumable call accounting, Crossref metadata snapshots, persistent objections, a citation graph and strategy selection from reviewer decisions.
@@ -18,7 +30,7 @@ Three issuers have gaps 4, 4, 5 in some order and two have gaps 6, 7. The sum of
 
 ### Evaluation status
 
-The offline example was computed locally. Live provider integrations and comparative performance are unverified. The [blinded scorer](RUNBOOK.md#blinded-evaluation) accepts externally curated tasks and human decisions. A full expert-reviewed benchmark corpus is still required.
+The local study was computed with a Lean-checked gap-model proof. Live provider integrations and comparative performance are unverified. The [blinded scorer](RUNBOOK.md#blinded-evaluation) accepts externally curated tasks and human decisions. research-tasks.json contains 100 candidate prompts in seven categories. They include related variants and ten exploratory prompts. Independent expert review and a competitive trial remain pending.
 
 ## Install
 
