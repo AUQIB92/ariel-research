@@ -135,7 +135,7 @@ def schedule(spec):
                 exact=exhaustive or upper == lower, enumeration_eligible=exhaustive)
 
 
-def invoke(provider, prompt, timeout, cents=None):
+def provider_command(provider, cents=None):
     commands = {
         "dsh": ["dsh","headless","--permission-mode","read-only","--approval-policy","never","-"],
         "codex": ["codex","exec","--sandbox","read-only","--skip-git-repo-check","--ephemeral","--no-subagents","-"],
@@ -148,14 +148,29 @@ def invoke(provider, prompt, timeout, cents=None):
         commands["claude"].extend(["--max-budget-usd", f"{cents//100}.{cents%100:02d}"])
     if provider.startswith("ollama:"):
         commands[provider] = ["ollama","run",provider.split(":",1)[1]]
+    if provider.startswith("exec:"):
+        # Explicit user-supplied executable, never a shell command or model output.
+        path = Path(provider[5:])
+        if not path.is_absolute() or not path.is_file() or not os.access(path,os.X_OK):
+            raise ValueError("exec: requires an absolute executable path")
+        return [str(path)]
     if provider not in commands:
         raise ValueError("Unknown provider")
+    return commands[provider]
+
+
+def invoke(provider, prompt, timeout, cents=None):
+    command = provider_command(provider, cents)
     with tempfile.TemporaryDirectory() as temp:
-        result = subprocess.run(commands[provider], cwd=temp, input=prompt, text=True,
+        result = subprocess.run(command, cwd=temp, input=prompt, text=True,
                                 capture_output=True, timeout=timeout)
     if result.returncode:
         raise RuntimeError("Provider exit " + str(result.returncode))
     obj = json.loads(result.stdout.strip().removeprefix("```json").removesuffix("```"))
+    return validate_result(obj)
+
+
+def validate_result(obj):
     if not isinstance(obj, dict) or not isinstance(obj.get("finding"), str) or not obj["finding"].strip():
         raise ValueError("Missing finding")
     if not isinstance(obj.get("sources"), list) or not all(isinstance(i,str) for i in obj["sources"]):
@@ -238,6 +253,18 @@ def execute(args):
                           "\n" + json.dumps([scope,sources,context], ensure_ascii=False))
                 if len(prompt) > args.characters:
                     raise ValueError("Prompt exceeds character cap. Increase --characters or narrow inputs.")
+                reply = None
+                if provider == "exchange":
+                    box = root/"exchange"
+                    box.mkdir(exist_ok=True)
+                    save(box/(job+".request.json"), dict(job=job,prompt=prompt,request_id=digest(prompt)))
+                    response = box/(job+".response.json")
+                    if not response.exists():
+                        print("Awaiting", response)
+                        continue
+                    reply = read(response)
+                    if reply.get("request_id") != digest(prompt) or not str(reply.get("author","")).strip():
+                        raise ValueError("Stale or unattributed response for "+job)
                 entry = dict(job=job, provider=provider, started=ariel.now(),
                              characters=len(prompt), status="reserved", prompt=digest(prompt))
                 cents = None
@@ -247,10 +274,14 @@ def execute(args):
                         continue
                     cents = min(remaining, max(1, remaining // (args.calls-len(attempts))))
                     entry["reserved_cents"] = cents
+                if reply is not None:
+                    entry["author"] = reply["author"]
                 attempts.append(entry)
                 save(root/("request-%03d.json" % len(attempts)), dict(prompt=prompt))
                 save(statepath,state)
-                pending[pool.submit(invoke,provider,prompt,args.timeout,cents)] = entry
+                future = (pool.submit(validate_result,reply) if reply is not None else
+                          pool.submit(invoke,provider,prompt,args.timeout,cents))
+                pending[future] = entry
             for future in concurrent.futures.as_completed(pending):
                 entry = pending[future]
                 try:
@@ -333,7 +364,7 @@ def execute(args):
     flags.extend("Uncited role: "+j for j in order if not reports[j]["sources"])
     save(root/"evidence-review.json",flags)
     lines = ["# "+ledger["name"],ledger["goal"],"## Coverage",
-             f"{len(reports)} completed roles in {len(attempts)} reserved calls. {len(flags)} ledger flags.",
+             f"{len(reports)} completed roles in {len(attempts)} attempts including {sum(e['provider']=='exchange' for e in attempts)} imported responses. {len(flags)} ledger flags.",
              "Outstanding roles — "+(", ".join(missing) or "none"),
              "All model outputs remain unverified. Independent human review and a primary-source check are pending."]
     if "schedule" in state:
@@ -348,6 +379,8 @@ def execute(args):
     save(root/"RESULTS.md","\n\n".join(lines))
     save(root/"NEXT.md","\n\n".join(lines[:6]+[j+" — "+reports[j]["next"][:300] for j in order[-3:]]))
     print(root/"RESULTS.md")
+    if missing and "exchange" in (args.provider,args.reviewer):
+        raise SystemExit(3)
     if args.provider and missing:
         raise SystemExit(2)
 

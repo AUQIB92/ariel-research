@@ -2,6 +2,10 @@
 
 A portable research skill for Claude Code and Codex. Start with an open question, preserve independent findings and follow the strongest lead through review.
 
+## Bring your own agent
+
+Use an existing CLI, a trusted executable that reads stdin, or a request and response folder for an interactive agent. No default model account is required. See [the agent contract](RUNBOOK.md#agent-independent-operation) and the [MTC first-cover study](MTC.md).
+
 ## Reproduce the local study
 
 From this directory run the following on macOS or Linux with Python 3.10+ and Lean 4.37.1 installed through elan.

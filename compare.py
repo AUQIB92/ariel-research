@@ -7,7 +7,7 @@ import signal
 import sys
 import time
 from benchmark import keyed
-from engine import save
+from engine import save, provider_command
 
 HERE = Path(__file__).resolve().parent
 
@@ -34,16 +34,13 @@ def main():
             work.mkdir()
             base=[sys.executable,str(HERE/"engine.py")]
             item=work/"campaign"
-            command=([args.provider,"headless","--permission-mode","read-only","--approval-policy","never","-"]
-                     if args.provider=="dsh" else None)
+            command=provider_command(args.provider)
             if arm=="ariel":
                 subprocess.run(base+["start",str(item),"--domain","Quantitative research",
                     "--goal",t["prompt"],"--structure",t["category"],"--assumptions","As given",
                     "--metric","Defensible answer"],check=True)
                 command=base+["run",str(item),"--provider",args.provider,"--calls","8",
                               "--timeout",str(args.seconds),"--workers","1"]
-            elif command is None:
-                p.error("Paired CLI pilot currently requires dsh")
             start=time.monotonic()
             try:
                 with subprocess.Popen(command,cwd=work,start_new_session=True,text=True,

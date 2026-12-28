@@ -96,4 +96,20 @@ python3 benchmark.py blind ../paired/tasks.json ../paired/baseline.json ../paire
 python3 benchmark.py score ../blinded reviews.json
 ```
 
-The first command invokes a configured DeepSeek Harness directly and through ARIEL in alternating order. Use the same fixed model profile for both. One direct call and up to eight coordinated calls receive the same elapsed-time ceiling per arm. The recorded cost unit here is seconds. No dollar ceiling applies. An incomplete arm stops the pilot and preserves the failure. Before the second command manually remove identifying formatting and agent names from both outputs. Human reviewers supply the final reviews. This pilot measures orchestration with the supplied prompts only. Supply third-party outputs in the same schema for other comparisons.
+The first command invokes the selected CLI directly and through ARIEL in alternating order. Use the same fixed model profile for both. One direct call and up to eight coordinated calls receive the same elapsed-time ceiling per arm. The recorded cost unit here is seconds. No dollar ceiling applies. An incomplete arm stops the pilot and preserves the failure. Before the second command manually remove identifying formatting and agent names from both outputs. Human reviewers supply the final reviews. This pilot measures orchestration with the supplied prompts only. Supply third-party outputs in the same schema for other comparisons.
+
+## Agent-independent operation
+
+A campaign can switch workers between phases. The recorder and local computations need no agent credentials. Use the same provider selectors for engine.py, campaign.py and compare.py with any built-in CLI, or supply an executable adapter such as --provider exec:/absolute/path/my-worker. Select --reviewer separately in engine.py or campaign.py. Executables run with the caller's permissions in a temporary directory. Use trusted adapters only. They read a plain prompt from stdin and write a single answer to stdout, with diagnostics on stderr. The baseline in compare.py requests prose. The engine asks for JSON with finding, sources (supplied ID strings), limitation, next, and verdict (supported, disputed or unknown). Do not place credentials in arguments. Dollar reservations remain Claude-specific.
+
+For an interactive agent or human use the file exchange with engine.py after start and evidence ingestion.
+
+```sh
+python3 engine.py run ../study02 --provider exchange
+```
+
+Read exchange/ROLE.request.json. Save exchange/ROLE.response.json with the exact request_id, an author label and the five answer fields above. Run the same command to advance. Exit 3 indicates outstanding work. Inspect run.json for rejected responses and call limits. Waiting alone consumes no calls. Hashes bind replies to prompt content and do not authenticate authors. File exchange cannot measure timed CLI baselines. The paired runner accepts executable adapters and built-in CLI names.
+
+## First-cover performance study
+
+Run `python3 eligibility.py 24 6 4 3/5` for the model in [MTC.md](MTC.md).
