@@ -79,7 +79,7 @@ Return findings using this record:
 {{
   "agent_id": "{role}",
   "domain": {json.dumps(campaign['domain'])},
-  "sources": [{{"citation": "work and year", "url": "URL or artifact path", "locator": "section", "note": "specific evidence"}}],
+  "sources": [{{"citation": "work and year", "doi": "", "citation_key": "", "url": "URL or artifact path", "locator": "section", "note": "specific evidence"}}],
   "questions": [{{"statement": "precise question", "source_indices": [0]}}],
   "claims": [{{"statement": "provisional finding", "status": "hypothesis", "source_indices": [0], "limitations": "scope"}}],
   "next_actions": ["..."]
@@ -228,12 +228,22 @@ def ingest_report(args: argparse.Namespace) -> int:
             print("Each source requires a citation", file=sys.stderr)
             return 2
         citation, url, locator = source["citation"], source.get("url", ""), source.get("locator", "")
-        existing = next((e for e in data["evidence"] if (e["citation"], e["url"], e["locator"]) == (citation, url, locator)), None)
+        fields = ("citation", "url", "locator", "doi", "citation_key", "note")
+        if any(not isinstance(source.get(k, ""), str) for k in fields):
+            raise ValueError("Source metadata must be text")
+        existing = next((e for e in data["evidence"]
+                         if all(e.get(k, "") == source.get(k, "") for k in fields)
+                         and e.get("kind") == source.get("kind", "other")), None)
         if existing:
+            origins = existing.setdefault("origins", [existing["agent_id"]] if existing.get("agent_id") else [])
+            if report["agent_id"] not in origins:
+                origins.append(report["agent_id"])
             source_ids.append(existing["id"])
         else:
             record = {"id": new_id("E", data["evidence"]), "kind": source.get("kind", "other"),
                       "citation": citation, "url": url, "locator": locator,
+                      "doi": source.get("doi", ""), "citation_key": source.get("citation_key", ""),
+                      "origins": [report["agent_id"]],
                       "note": source.get("note", ""), "added_at": now(),
                       "verified": False, "agent_id": report["agent_id"]}
             data["evidence"].append(record)
@@ -245,7 +255,7 @@ def ingest_report(args: argparse.Namespace) -> int:
             print("Each question requires a statement", file=sys.stderr)
             return 2
         indices = question.get("source_indices", [])
-        if any(not isinstance(i, int) or i < 0 or i >= len(source_ids) for i in indices):
+        if not isinstance(indices, list) or any(type(i) is not int or i < 0 or i >= len(source_ids) for i in indices):
             print("Question source_indices must refer to sources in this report", file=sys.stderr)
             return 2
         linked = [source_ids[i] for i in indices]
@@ -267,7 +277,7 @@ def ingest_report(args: argparse.Namespace) -> int:
             print("Each claim requires a statement", file=sys.stderr)
             return 2
         indices = claim.get("source_indices", [])
-        if any(not isinstance(i, int) or i < 0 or i >= len(source_ids) for i in indices):
+        if not isinstance(indices, list) or any(type(i) is not int or i < 0 or i >= len(source_ids) for i in indices):
             print("Claim source_indices must refer to sources in this report", file=sys.stderr)
             return 2
         status_value = claim.get("status", "hypothesis")
