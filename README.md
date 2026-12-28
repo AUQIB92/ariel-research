@@ -2,6 +2,24 @@
 
 A portable research skill for Claude Code and Codex. Start with an open question, preserve independent findings and follow the strongest lead through review.
 
+## Campaign engine
+
+[Run the local solver or a provider campaign](RUNBOOK.md#engine-workflow). Use Python 3.10+ on macOS or Linux. The recorder works independently. The engine adds a bounded worker pool, separate discovery and review, resumable call accounting, Crossref metadata snapshots, persistent objections, a citation graph and strategy selection from reviewer decisions.
+
+### Worked result
+
+For five equally likely issuers and thirteen slots, the repeating sequence below minimizes mean waiting time from a uniformly chosen slot midpoint.
+
+```text
+0 1 2 3 0 1 4 2 0 1 3 2 4
+```
+
+Three issuers have gaps 4, 4, 5 in some order and two have gaps 6, 7. The sum of squares is 3 × 57 + 2 × 85 = 341. Dividing by 130 yields **2.62308 slots**. The [derivation](RUNBOOK.md#engine-workflow) explains the lower bound. This scheduling example excludes client uptake and makes no originality claim.
+
+### Evaluation status
+
+The offline example was computed locally. Live provider integrations and comparative performance are unverified. The [blinded scorer](RUNBOOK.md#blinded-evaluation) accepts externally curated tasks and human decisions. A full expert-reviewed benchmark corpus is still required.
+
 ## Install
 
 From a project root, choose one destination. GitHub access is required for a private repository.

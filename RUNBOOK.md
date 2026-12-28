@@ -29,3 +29,43 @@ python3 ariel.py add-claim ../R01 --statement 'For n simultaneous jobs in an emp
 In this illustrative case the last job has exactly n−1 predecessors, each consuming one unit. For n=1 waiting time is zero. Removing the empty-queue premise permits arbitrary prior backlog. This elementary result carries no originality claim.
 
 Record a reviewed claim as a new entry referencing the original ID in its limitations. The recorder checks links to evidence IDs. Reviewers must check content. Save the current question, best bound, unresolved objection and next calculation in NEXT.md before a handoff.
+
+## Engine workflow
+
+Run from the checkout with Python 3.10+ on macOS or Linux. Keep campaign directories outside the checkout. The engine uses a Unix advisory lock per parent folder. Use one coordinator per memory file and avoid simultaneous manual ledger changes.
+
+```sh
+python3 engine.py start ../queue01 --domain 'Publication scheduling' --goal 'Bound mean waiting time' --structure 'Cyclic unit-capacity scheduling' --assumptions 'Five issuers, uniform midpoint arrivals, thirteen slots, no delivery delay' --metric 'Mean slot wait'
+printf '%s\n' '{"slots":13,"issuers":5}' > ../queue01/input.json
+python3 engine.py run ../queue01 --schedule ../queue01/input.json
+```
+
+The local solver requires one issuer per slot and at least one publication per issuer. Independent uniform issuer and slot choices measure waiting from the midpoint to the end of the next assigned slot, counting the current slot if applicable. It computes a lower bound, constructs a witness and searches for an optimal balanced cover for up to 24 slots with a finite search budget. Small spaces also allow exhaustive enumeration up to rotation. An unfinished search leaves both bounds. The optional forward scan checks the witness for up to 256 slots.
+
+For a gap of g slots the possible waits sum to g²/2. With H slots and m issuers divide the sum of squared gaps by 2Hm. For n publications by one issuer, balancing integer gaps minimizes that sum because moving a unit from a longer gap to a shorter one improves any difference of at least two. With a = floor(H/n), its minimum is (2a+1)H − a(a+1)n. This is the maximum over nonnegative integer a of these affine expressions, hence convex in n. Balancing publication counts therefore gives a valid lower bound even if placements conflict. A witness attaining it proves optimality.
+
+## Literature and model runs
+
+```sh
+python3 engine.py start ../study02 --domain 'Scheduling' --structure 'Cyclic broadcast' --assumptions 'Finite slots and heterogeneous demand' --metric 'Mean wait' --goal 'Identify a tractable research gap'
+python3 engine.py observe ../study02 'cyclic data broadcast scheduling' --include-metadata
+python3 ariel.py add-evidence ../study02 --kind other --citation 'Local scheduling derivation' --locator 'RUNBOOK.md, Engine workflow' --note 'Under uniform midpoint arrivals a gap of g slots contributes g squared over two to summed waits.'
+python3 engine.py run ../study02 --provider dsh --reviewer codex --workers 2 --calls 8 --timeout 180
+```
+
+Observation queries Crossref once and archives the first eight metadata hits at most. Repeat for new queries. Omit --include-metadata to keep observations separate. Add source extracts or verified notes before starting. Workers receive ledger evidence and the stated scope, without automatic full text access. Freeze inputs on first run. For a changed question or corpus create another directory. Use the same run command to resume and raise the cumulative call ceiling only if needed. A new discovery takes three calls, solving and reviews take three more, and objections can trigger two further calls.
+
+Provider names are dsh, codex, claude, gemini and ollama:MODEL. Each uses an installed, authenticated CLI in a temporary working directory. Check local permissions and provider policies. Each selected provider receives prompts including evidence and potentially earlier project findings. Isolate sensitive projects in separate parent directories or use --memory with a dedicated JSON path. The call limit covers reservations including failures. It cannot cap vendor billing, internal model actions or tokens. --characters caps the input length of each prompt. Exit 2 can indicate unfinished roles. Inspect run.json before resuming. Provider failures remain incomplete.
+
+Review RESULTS.md, NEXT.md, graph.json, review-ledger.json and evidence-review.json. The original ledger remains the source of manually reviewed claims. Requests and run.json retain prompts and accepted structured responses. Use independent.json to reconstruct the initial discovery. The engine memory selects up to four related cases by term overlap after discovery. It ranks approaches using observed acceptance and an exploration bonus. To contribute a decision, copy candidate_digest from candidate.json into reviews/decision.json alongside outcome (accepted or rejected) and reason. Re-run without a provider to record the decision. This is reviewer feedback, without a machine-checked proof or a novelty guarantee.
+
+## Blinded evaluation
+
+Use three JSON arrays with matching unique string IDs. A task row contains id, category, prompt and rubric. Each submission contains id, budget, cost, model, tools and answer. Use a common monetary unit. Remove identifying text from answers. Scope the comparison to matched conditions. The planned mix is 20 solved, 15 transfer, 15 refutation, 15 novelty, 15 replication, 10 bounds and 10 open. Smaller pilots are supported.
+
+```sh
+python3 benchmark.py blind tasks.json baseline.json ariel-results.json ../comparison
+python3 benchmark.py score ../comparison reviews.json
+```
+
+Give reviewers only blind.json. Keep private.json with the coordinator. Return one adjudicated review per blinded id with decision (accept, reject or unresolved), reason, unsupported and false_novelty (both JSON booleans). A flagged answer cannot earn acceptance. summary.json reports costs, acceptance counts, unresolved cases and a two-sided paired sign test on discordant acceptances. Treat unresolved as unaccepted. Interpret the p-value only for prespecified independent pairs. full_mix checks counts alone. Verify task quality, contamination and reviewer agreement separately.

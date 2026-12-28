@@ -5,6 +5,10 @@ description: Discover open research questions, derive and challenge results or b
 
 # ARIEL Research
 
+## Run a campaign
+
+For local execution read [RUNBOOK.md](RUNBOOK.md). Use engine.py for bounded campaigns and benchmark.py for matched comparisons. Keep private research outside the skill repository. Select a provider only when authorized to send the campaign material to it. Use local schedule mode for the supported finite scheduling model. Distinguish completed roles, calculated results, reviewer decisions and originality.
+
 ## Choose the smallest useful scope
 
 Honor the stage requested. For a claim audit, start with the claim and closest evidence. For fresh discovery, withhold internal solutions until independent reports are recorded. For a resumed investigation, open NEXT.md and retrieve only the cited records needed for the next decision. For a full campaign, carry discovery through an attempt and critical review.
